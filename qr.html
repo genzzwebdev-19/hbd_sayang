@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart QR Code Generator — Gift Link</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: linear-gradient(135deg, #f5f3ff 0%, #dbeafe 100%);
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: min(520px, 96vw);
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(76, 29, 149, 0.12);
+      border: 1px solid #ede9fe;
+      text-align: center;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #5b21b6;
+      margin-bottom: 6px;
+    }
+    p.sub {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+    .input-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    input[type="url"],
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus {
+      border-color: #7c3aed;
+    }
+    .btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: 0.94; }
+    .btn-secondary {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .canvas-wrap {
+      margin: 18px auto;
+      display: flex;
+      justify-content: center;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(109, 40, 217, 0.14);
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #6d28d9;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Heart QR Code Generator 💜</h1>
+    <p class="sub">Masukkan link GitHub Pages kamu untuk membuat QR Code berbentuk hati siap kirim ke WhatsApp.</p>
+
+    <div class="input-group">
+      <input id="url-input" type="url" placeholder="https://username.github.io/repo-kado/" />
+      <button id="gen-btn" class="btn" type="button">Buat QR</button>
+    </div>
+
+    <div class="input-group">
+      <input id="label-input" type="text" value="scan ini yaa sayanggg 🫶🏻" placeholder="Teks kecil di bawah hati" />
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="qr-canvas" width="520" height="540"></canvas>
+    </div>
+
+    <div class="actions">
+      <button id="download-btn" class="btn" type="button">Download PNG</button>
+      <a class="btn btn-secondary" href="index.html">Lihat Website Kado</a>
+    </div>
+  </main>
+
+  <script>
+    const urlInput = document.getElementById("url-input");
+    const labelInput = document.getElementById("label-input");
+    const genBtn = document.getElementById("gen-btn");
+    const downloadBtn = document.getElementById("download-btn");
+    const canvas = document.getElementById("qr-canvas");
+    const ctx = canvas.getContext("2d");
+
+    // Default to current folder URL if hosted
+    urlInput.value = window.location.href.replace(/qr\.html.*$/, "");
+
+    function drawHeartPath(c, cx, cy, size) {
+      c.beginPath();
+      const topCurveHeight = size * 0.3;
+      c.moveTo(cx, cy + topCurveHeight);
+      c.bezierCurveTo(cx, cy, cx - size / 2, cy, cx - size / 2, cy + topCurveHeight);
+      c.bezierCurveTo(cx - size / 2, cy + (size + topCurveHeight) / 2, cx, cy + (size + topCurveHeight) / 1.25, cx, cy + size);
+      c.bezierCurveTo(cx, cy + (size + topCurveHeight) / 1.25, cx + size / 2, cy + (size + topCurveHeight) / 2, cx + size / 2, cy + topCurveHeight);
+      c.bezierCurveTo(cx + size / 2, cy, cx, cy, cx, cy + topCurveHeight);
+      c.closePath();
+    }
+
+    function renderHeartQR() {
+      const targetUrl = (urlInput.value || "").trim() || "https://example.com";
+      const label = (labelInput.value || "").trim();
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Soft background card
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Outer purple heart silhouette
+      ctx.save();
+      drawHeartPath(ctx, 260, 32, 435);
+      const grad = ctx.createLinearGradient(0, 30, 0, 470);
+      grad.addColorStop(0, "#a855f7");
+      grad.addColorStop(1, "#6d28d9");
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+
+      // Inner white rounded square for 100% scannability
+      const qrBoxSize = 210;
+      const qrX = (canvas.width - qrBoxSize) / 2;
+      const qrY = 122;
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.roundRect(qrX - 14, qrY - 14, qrBoxSize + 28, qrBoxSize + 28, 18);
+      ctx.fill();
+
+      if (typeof window.qrcode === "function") {
+        const qr = window.qrcode(0, "H");
+        qr.addData(targetUrl);
+        qr.make();
+        const count = qr.getModuleCount();
+        const cell = qrBoxSize / count;
+
+        ctx.fillStyle = "#5b21b6";
+        for (let r = 0; r < count; r += 1) {
+          for (let c = 0; c < count; c += 1) {
+            if (qr.isDark(r, c)) {
+              ctx.fillRect(
+                qrX + c * cell,
+                qrY + r * cell,
+                Math.ceil(cell),
+                Math.ceil(cell)
+              );
+            }
+          }
+        }
+      } else {
+        ctx.fillStyle = "#5b21b6";
+        ctx.font = "bold 14px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Library QR butuh koneksi internet", 260, 230);
+      }
+
+      // Caption below heart
+      if (label) {
+        ctx.fillStyle = "#5b21b6";
+        ctx.font = "700 17px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(label, 260, 505);
+      }
+    }
+
+    genBtn.addEventListener("click", renderHeartQR);
+    urlInput.addEventListener("input", renderHeartQR);
+    labelInput.addEventListener("input", renderHeartQR);
+
+    downloadBtn.addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = "heart-qr-gift.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
+    renderHeartQR();
+  </script>
+</body>
+</html>
