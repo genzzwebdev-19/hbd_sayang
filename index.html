@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Our Little Universe — Anniversary Gift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-night">
+  <!-- Part 1: Pixel-Art Starry Sky & Green Hills -->
+  <div id="night-backdrop" class="night-backdrop" aria-hidden="true">
+    <canvas id="sky-canvas"></canvas>
+    <div id="celestial-orb" class="celestial-orb" title="Klik untuk melanjutkan"></div>
+    <div class="pixel-landscape">
+      <div class="hill hill-back"></div>
+      <div class="hill hill-mid"></div>
+      <div class="hill hill-front"></div>
+      <div class="pixel-trees">
+        <span class="tree t1"></span>
+        <span class="tree t2"></span>
+        <span class="tree t3"></span>
+        <span class="tree t4"></span>
+        <span class="tree t5"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Part 2: Soft Pastel Blue Backdrop for Polaroid Camera -->
+  <div id="polaroid-backdrop" class="polaroid-backdrop" aria-hidden="true"></div>
+
+  <!-- Floating Hearts Layer -->
+  <div id="hearts-layer" class="hearts-layer" aria-hidden="true"></div>
+
+  <!-- Top HUD (visible during chapter & moments) -->
+  <header id="top-hud" class="top-hud hidden">
+    <div id="moment-badge" class="pixel-badge">Moment 1 / 3</div>
+    <button id="music-toggle" class="pixel-btn music-btn" type="button" aria-pressed="false">
+      <span class="music-icon">♪</span>
+      <span id="music-label">MUSIK</span>
+    </button>
+  </header>
+
+  <!-- Main Stage -->
+  <main id="stage" class="stage">
+    <!-- SCENE 1: Retro Viewfinder -->
+    <section id="scene-viewfinder" class="scene active" aria-label="Pembuka">
+      <button id="viewfinder-btn" class="viewfinder-box" type="button">
+        <div class="vf-top-bar">
+          <span class="vf-dot red"></span>
+          <span class="vf-dot yellow"></span>
+          <span class="vf-dot green"></span>
+          <span class="vf-rec">REC ●</span>
+        </div>
+        <div class="vf-screen">
+          <div class="vf-crosshair">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p id="vf-title" class="vf-title">OUR LOVE STORY...</p>
+          <span class="vf-hint">TAP TO OPEN</span>
+        </div>
+        <div class="vf-bottom-bar">
+          <span>35MM</span>
+          <span>18.08</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- SCENE 2: Sunrise / Moonrise & Title Screen -->
+    <section id="scene-title" class="scene" aria-label="Judul Anniversary">
+      <div class="title-content">
+        <p id="title-hint" class="tap-orb-hint">Sentuh bulan yang terbit ✨</p>
+        <div id="title-hero" class="title-hero hidden">
+          <h1 id="hero-title" class="pixel-hero-title">HAPPY ANNIVERSARY!</h1>
+          <p id="hero-subtitle" class="pixel-hero-sub">FOR LEYA</p>
+          <div id="love-counter" class="love-counter" aria-label="Lama bersama"></div>
+          <button id="start-journey-btn" class="pixel-btn primary-pixel-btn" type="button">
+            BUKA KADO &gt;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: Chapter Intro -->
+    <section id="scene-chapter" class="scene" aria-label="Pembuka Cerita">
+      <div class="chapter-card">
+        <p id="chapter-super" class="chapter-super">OUR LITTLE UNIVERSE</p>
+        <h2 id="chapter-title" class="chapter-title">The First Spark</h2>
+        <p id="chapter-sub" class="chapter-sub">The beginning of everything.</p>
+        <div class="quote-box">
+          <p id="chapter-quote">"It started simple, then somehow became everything."</p>
+        </div>
+      </div>
+      <button id="chapter-next-btn" class="pixel-btn next-btn" type="button">Lanjut &gt;</button>
+    </section>
+
+    <!-- SCENE 4: Moment Showcase (Photo & Video) -->
+    <section id="scene-moments" class="scene" aria-label="Momen Kenangan">
+      <div class="moment-wrapper">
+        <article id="moment-card" class="gold-polaroid">
+          <div class="gold-polaroid-inner">
+            <span id="moment-tag" class="moment-tag">Photobox #1</span>
+            <div id="moment-media" class="moment-media"></div>
+            <div class="moment-caption-strip">
+              <p id="moment-caption" class="moment-caption"></p>
+            </div>
+          </div>
+        </article>
+        <p class="click-next-hint">KLIK UNTUK LANJUT</p>
+      </div>
+      <button id="moment-next-btn" class="pixel-btn next-btn" type="button">Lanjut &gt;</button>
+    </section>
+
+    <!-- SCENE 5: Polaroid Land Camera 1000 & Fanned Stack -->
+    <section id="scene-polaroid" class="scene" aria-label="Kamera Polaroid">
+      <div class="camera-stage">
+        <!-- Vintage Polaroid Land Camera 1000 -->
+        <div id="polaroid-camera" class="polaroid-camera">
+          <div class="cam-flash-burst" id="cam-flash"></div>
+          <div class="cam-top-housing">
+            <div class="cam-viewfinder">
+              <div class="cam-vf-glass"></div>
+            </div>
+            <div class="cam-sensor"></div>
+          </div>
+          <div class="cam-face">
+            <div class="cam-rainbow">
+              <span class="rb-red"></span>
+              <span class="rb-orange"></span>
+              <span class="rb-yellow"></span>
+              <span class="rb-green"></span>
+              <span class="rb-blue"></span>
+            </div>
+            <div class="cam-lens-ring">
+              <div class="cam-lens-inner">
+                <div class="cam-lens-glint"></div>
+              </div>
+            </div>
+            <button id="shutter-btn" class="cam-shutter" type="button" title="Tekan untuk mencetak kenangan">
+              <span class="shutter-pulse"></span>
+            </button>
+            <div class="cam-badge-1000">1000</div>
+            <div class="cam-nameplate">POLAROID LAND CAMERA</div>
+          </div>
+          <div class="cam-slot"></div>
+        </div>
+
+        <p id="camera-prompt" class="camera-prompt">
+          Tekan tombol merah pada kamera untuk mencetak kenangan 📸
+        </p>
+        <div id="print-counter" class="print-counter">0 / 3 Kenangan Tercetak</div>
+
+        <!-- Ejection Area -->
+        <div id="eject-stage" class="eject-stage"></div>
+
+        <!-- Fanned Stack of Printed Letters & Photos -->
+        <div id="fanned-stack" class="fanned-stack hidden" aria-label="Koleksi Surat dan Foto"></div>
+      </div>
+
+      <button id="polaroid-done-btn" class="soft-blue-btn next-btn hidden" type="button">
+        Selesai &gt;
+      </button>
+    </section>
+
+    <!-- SCENE 6: Final Featured Letter ("Still Choosing You") -->
+    <section id="scene-final" class="scene" aria-label="Surat Akhir">
+      <article class="final-letter-card">
+        <div class="final-heart-badge">💙</div>
+        <h2 id="final-title" class="final-title">Still Choosing You</h2>
+        <div id="final-body" class="final-body"></div>
+        <div class="final-signoff">
+          <p id="final-sign"></p>
+          <strong id="final-sender"></strong>
+        </div>
+        <div class="final-actions">
+          <button id="hug-btn" class="soft-blue-btn hug-btn" type="button">Peluk Jauh 🤍</button>
+          <button id="replay-btn" class="ghost-btn" type="button">Putar Ulang ↺</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Modal to inspect any printed Polaroid + Letter card in detail -->
+  <div id="letter-modal" class="letter-modal hidden" role="dialog" aria-modal="true">
+    <div class="letter-modal-backdrop" id="modal-close-bg"></div>
+    <div class="letter-modal-card">
+      <button id="modal-close-btn" class="modal-close-btn" type="button" aria-label="Tutup">✕</button>
+      <div class="modal-composite">
+        <div class="modal-letter-paper">
+          <div class="modal-letter-header">
+            <span id="modal-to" class="modal-to"></span>
+            <span id="modal-date" class="modal-date"></span>
+          </div>
+          <h3 id="modal-title" class="modal-title"></h3>
+          <div id="modal-body" class="modal-body"></div>
+        </div>
+        <div class="modal-polaroid-photo">
+          <img id="modal-photo" src="" alt="Polaroid memory" />
+          <p id="modal-photo-caption" class="modal-photo-caption"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional HTML5 Audio element -->
+  <audio id="bg-audio" loop preload="auto"></audio>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
